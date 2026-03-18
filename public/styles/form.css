@@ -1,0 +1,122 @@
+body {
+    font-family: var(--font-sans-serif), serif;
+    background-color: var(--main-color);
+    margin: 0;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 1fr;
+    min-height: 100vh;
+}
+
+main {
+    grid-row: 2 / 3;
+    display: grid;
+    padding: 1rem;
+    grid-template-columns: repeat(3, 1fr);
+
+}
+
+.form_title{
+    grid-column: 2/3;
+    place-self: center;
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+
+.form-group legend {
+    padding: 0 0.4rem;
+    font-weight: bold;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+
+
+.form_section {
+    grid-column: 2/3;
+    place-self: center;
+    max-width: 30rem;
+    margin-bottom: 2rem;
+    border: 0.2rem solid #ddd;
+    border-radius: 0.8rem;
+    background-color: #f9f9f9;
+    padding: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+}
+
+.form-control {
+
+    width: 100%;
+    padding: 0.6rem;
+    font-size: 1rem;
+    border: 0.1rem solid #ccc;
+    border-radius: 0.4rem;
+    transition: border-color 0.3s ease;
+}
+small {
+    font-size: 0.8rem;
+    color: #666;
+}
+.form-control:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 0.3rem rgba(0, 123, 255, 0.25);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--main-text-color);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border: none;
+    padding: 0.5rem 1rem;
+    color: white;
+    font-size: 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 1rem;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+.form-errors {
+    color: #d9534f;
+    font-size: 1.2rem;
+    margin-top: 0.5rem;
+}
+
+
+.choices-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    gap: 1rem;
+}
+
+.choices-grid .form-check {
+    align-items: center;
+}
+
+
+.confirm-message {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 2rem;
+
+}

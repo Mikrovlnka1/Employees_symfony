@@ -1,0 +1,45 @@
+{% extends 'layout.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" type="text/css" href="/styles/index.css"/>
+    <link rel="stylesheet" type="text/css" href="/styles/list.css"/>
+{% endblock %}
+
+{% block content %}
+    {{ include('parts/search_form.html.twig') }}
+    <section id="employees-section">
+        <header>
+            <h2>{{ title }}</h2>
+        </header>
+        {% if employees is not empty %}
+            {% for employee in employees %}
+                <article class="employee">
+                    <img src="{{ employee.image }}" alt="{{ employee.firstName }} {{ employee.lastName }}">
+                    <h3>{{ employee.firstName }} {{ employee.lastName }}</h3>
+                    <ul>
+                        {% for position in employee.positions %}
+                            <li>{{ position.name }}</li>
+                        {% endfor %}
+                    </ul>
+                    <p>email: <a href="mailto:{{ employee.email }}">{{ employee.email }}</a></p>
+                    <p><a href="{{ path('show_employee',{id : employee.id}) }}" class="detail-link">Detaily zde</a></p>
+                </article>
+            {% endfor %}
+
+        {% else %}
+            <h2 class="empty-page">{{ blank_message }}</h2>
+        {% endif %}
+    </section>
+    {% if employees is not empty %}
+        <div class="pagination">
+            {% if current_page > 1 %}
+                <a href="{{ path('all_employees')}}?page={{ current_page - 1 }}">Předchozí</a>
+            {% endif %}
+
+            {% if current_page < total_pages %}
+                <a href="{{ path('all_employees')}}?page={{ current_page + 1 }}">Následující</a>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock %}

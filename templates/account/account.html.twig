@@ -1,0 +1,48 @@
+{% extends 'layout.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" type="text/css" href="/styles/account.css"/>
+
+{% endblock %}
+
+{% block content %}
+
+    <h2>{{ title }} {{ employee.firstName }} {{ employee.lastName }}</h2>
+    <section id="employee-accounts">
+        {% if employee.accounts is not empty %}
+            {% for account in employee.accounts %}
+                <article class="account">
+                    <dl>
+                        <dt>Název účtu</dt>
+                        <dd>{{ account.name }}</dd>
+
+                        <dt>Typ účtu</dt>
+                        <dd>{{ account.type }}</dd>
+
+                        <dt>Expirace</dt>
+                        <dd>
+                            {% if account.expiryDate is not null %}
+                                <time datetime="{{ account.expiryDate|date('Y-m-d') }}">{{ account.expiryDate|date('d.m.Y') }}</time>
+                            {% else %}
+                                Permanentní
+                            {% endif %}
+                        </dd>
+                    </dl>
+                    <p><a href="{{ path('edit_account', {employee_id: employee.id, account_id: account.id }) }}" class="edit-link">Editovat účet</a></p>
+                    <p><a href="{{ path('delete_account', {employee_id: employee.id, account_id: account.id }) }}" class="remove-link">Smazat účet</a></p>
+
+                </article>
+            {%endfor %}
+        {%else %}
+        <h2 class="empty-page">{{ blank_message }}</h2>
+        {% endif %}
+    </section>
+    <nav class="account-nav">
+        <ul>
+            <li><a href="{{ path('show_employee', {id: employee.id}) }}">Zpátky na profil</a></li>
+            <li><a href="{{ path('create_account', {employee_id: employee.id}) }}">Vytvořit nový účet</a></li>
+
+        </ul>
+    </nav>
+{% endblock %}

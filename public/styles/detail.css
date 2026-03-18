@@ -1,0 +1,150 @@
+body {
+    margin: 0;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 1fr;
+    min-height: 100vh;
+}
+
+main {
+    grid-row: 2 / 3;
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 1rem;
+}
+
+main > header {
+    grid-column: 1/2;
+}
+
+main > header > h2 {
+    color: var(--main-text-color);
+    font-weight: lighter;
+    font-size: 2rem;
+}
+
+#employee-detail {
+    grid-column: 1/2;
+    display: flex;
+    gap: 2rem;
+    background-color: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.detail-nav {
+    grid-column: 2/3;
+}
+
+figure {
+    order: -1;
+    align-self: flex-start;
+}
+
+.details ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.details ul li {
+    background-color: var(--detail-function-background);
+    color: white;
+    padding: 0.5rem 1rem;
+    margin-top: 0.5rem;
+    border-radius: 15px;
+    font-size: 0.9rem;
+}
+
+#employee-detail p {
+    margin-top: 1rem;
+    line-height: 1.6;
+    font-size: 1.1rem;
+    color: var(--detail-about-text-color);
+    align-self: flex-start;
+}
+
+
+.details dd a {
+    color: var(--detail-link-color);
+    text-decoration: none;
+}
+
+.details dd a:hover {
+    color: var(--detail-link-color-hover);
+}
+
+.detail-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem;
+}
+
+.detail-nav li {
+    margin-bottom: 0.5rem;
+}
+
+.detail-nav a {
+    background-color: var(--button-color);
+    color: var(--button-text-color);
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    border-radius: 5px;
+    display: inline-block;
+    min-width: 6rem; /*stejna velikost tlacitek*/
+    text-align: center;
+}
+
+.detail-nav a:hover {
+    background-color: var(--button-hover-color);
+}
+
+
+@media (max-width: 800px) {
+    main {
+        grid-template-columns: 1fr; /* jeden sloupec */
+    }
+
+    #employee-detail {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    figure {
+        margin-bottom: 1rem;
+        align-self: center;
+    }
+
+    #employee-detail p {
+        text-align: left;
+        margin-top: 1rem;
+    }
+
+    .detail-nav {
+        grid-column: 1/2;
+        text-align: center;
+    }
+
+    .detail-nav a {
+        display: block; /*pres celou sirku*/
+        margin: 0.5rem 0;
+    }
+
+    .details {
+        margin-left: 0;
+    }
+
+    .details dd {
+        padding-left: 0;
+        border-left: none;
+    }
+}
+
+

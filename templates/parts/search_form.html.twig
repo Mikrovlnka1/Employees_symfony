@@ -1,0 +1,10 @@
+<section id="search-area">
+    <h2>Vyhledávání</h2>
+    <form class="form" action="{{ path('all_employees') }}" method="GET">
+        <label>
+            <input type="text" name="search_input" placeholder="Vyhledejte zamestnance..." required>
+        </label>
+        <button type="submit">Vyhledat</button>
+
+    </form>
+</section>

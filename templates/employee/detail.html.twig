@@ -1,0 +1,51 @@
+{% extends 'layout.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" type="text/css" href="/styles/detail.css" />
+
+{% endblock %}
+
+{% block content %}
+
+    <header>
+        <h2>{{ title }} - {{ employee.firstName }} {{ employee.lastName }}</h2>
+    </header>
+
+    <section id="employee-detail">
+        <dl class="details">
+            <dt>Jméno příjmení</dt>
+            <dd>{{ employee.firstName }} {{ employee.lastName }}</dd>
+            <dt>Datum narození</dt>
+            <dd><time datetime="{{ employee.birthDate|date('Y-m-d') }}">{{ employee.birthDate|date('d.m.Y') }}</time></dd>
+            <dt>Funkce</dt>
+            <dd>
+                <ul>
+                    {% for position in employee.positions%}
+                        <li>{{ position.name }}</li>
+                    {% endfor %}
+                </ul>
+            </dd>
+            <dt>Email</dt>
+            <dd><a href="mailto:{{ employee.email }}">{{ employee.email }}</a></dd>
+            <dt>Telefonní číslo</dt>
+            <dd><a href="tel:{{ employee.phone }}">{{ employee.phone }}</a></dd>
+            <dt>Webová stránka</dt>
+            <dd><a href="{{'https://' ~ employee.website }}">{{ employee.website }}</a></dd>
+
+        </dl>
+        <figure> <!--fotografie zamestnance-->
+            <img src="{{ employee.image }}" alt="{{ employee.firstName }} {{ employee.lastName }}">
+            <figcaption>{{ employee.firstName }} {{ employee.lastName }}</figcaption>
+        </figure>
+        <p>{{ employee.bio }}</p>
+    </section>
+    <nav class="detail-nav">
+        <ul>
+            <li><a href="{{ path('show_accounts', {id: employee.id}) }}">správa účtů</a></li>
+            <li><a href="{{ path('employee_edit' , { id: employee.id }) }}">upravit profil</a></li> <!--?-->
+            <!--pripadne dalsi moznosti-->
+        </ul>
+    </nav>
+
+{% endblock %}

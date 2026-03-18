@@ -1,0 +1,179 @@
+body {
+    font-family: var(--font-sans-serif), serif;
+    background-color: var(--main-color);
+    margin: 0;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 1fr;
+    min-height: 100vh;
+}
+
+main {
+    grid-row: 2 / 3;
+    padding: 1rem; /*odsazeni celkove*/
+}
+
+
+/*cast s informaci o aplikaci*/
+#app-info {
+    background-color: var(--app-info-background-color);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+#app-info h2 {
+    font-size: 2rem;
+    color: var(--main-text-color);
+    margin-bottom: 1rem;
+    font-family: var(--font-serif), serif;
+}
+#app-info p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--app-info-text-color);
+    margin-bottom: 0;
+}
+
+/*formular pro vyhledavani*/
+#search-area {
+    padding: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+#search-area h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--main-text-color);
+}
+
+#search-area .form {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    border: 2px dashed #bbb; /* ilustracni ohraniceni */
+    font-size: 1rem;
+    background-color: white;
+}
+
+#search-area button {
+    background-color: var(--button-color);
+    color: var(--button-text-color);
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+#search-area button:hover {
+    background-color: var(--button-hover-color);
+}
+
+#employees-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+#employees-section > header {
+    margin-bottom: 0.5rem;
+    padding-left: 0.5rem;
+    text-align: center;
+    grid-column: 1 / -1; /*rozprostreme pres vsechny gridy*/
+
+}
+
+.employee {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    gap: 1.5rem; /*mezera mezi prvky*/
+}
+
+.employee img {
+    border-radius: 50%;
+    width: 6rem;
+    height: 6rem;
+    object-fit: cover;
+}
+
+.employee h3 {
+    font-size: 1.5rem;
+    margin: 0;
+    color: var(--main-text-color);
+}
+
+.employee h3 a {
+    text-decoration: none;
+    font-weight: lighter;
+}
+
+.employee ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap; /*pokud bude malo mista*/
+}
+
+.employee li {
+    padding: 0.4rem 0.8rem;
+    border: 2px solid var(--employee-function-border);
+    border-radius: 20px;
+    background-color: var(--employee-function-button-color);
+    color: var(--main-text-color);
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-align: center;
+    display: inline-block;
+}
+
+.empty-page{
+    grid-column: 1 / -1; /*rozprostreme pres vsechny gridy*/
+
+}
+
+@media (max-width: 830px) {
+    #employees-section {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .employee {
+        max-width: 100%;
+        text-align: center;
+        flex-direction: column;
+    }
+
+    .employee img {
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 500px) {
+    #employees-section {
+        grid-template-columns: 1fr;
+    }
+
+    .employee {
+        flex-direction: column;
+        text-align: center;
+        padding: 1rem;
+    }
+
+    .employee img {
+        margin-bottom: 1rem;
+        width: 5rem;
+        height: 5rem;
+    }
+    .employee li {
+        font-size: 0.8rem;
+    }
+}

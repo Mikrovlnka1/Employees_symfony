@@ -1,0 +1,78 @@
+GET http://localhost:8080/api/employee
+Accept: application/json
+
+
+###
+GET http://localhost:8080/api/employee?search_input=Karel
+Accept: application/json
+
+
+###
+GET http://localhost:8080/api/employee/2
+Accept: application/json
+
+###
+PUT http://localhost:8080/api/employee/10
+Content-Type: application/json
+
+{
+    "firstName": "Timmy",
+    "lastName": "Cooky",
+    "email": "tim.cookie@example.com",
+    "phone": "+420111111111",
+    "birthDate": "1985-05-15",
+    "website": "https://www.jannovak.cz",
+    "image": "/images/default_profile.jpg",
+    "positions": ["Skladník", "Developer"],
+    "bio": "AHOJJJ"
+}
+
+###
+POST http://localhost:8080/api/employee
+Content-Type: application/json
+
+{
+  "firstName": "NEW",
+  "lastName": "USER",
+  "email": "new.user@example.com",
+  "phone": "+420111111112",
+  "birthDate": "1987-05-15",
+  "website": "https://www.jannovak.cz",
+  "image": "/images/default_profile.jpg",
+  "positions": ["Starosta", "Opravář"],
+  "bio" : "ZDAR"
+}
+
+###
+GET http://localhost:8080/api/employee/1/accounts
+Accept: application/json
+
+###
+
+GET http://localhost:8080/api/employee/18/accounts
+Accept: application/json
+
+###
+PUT http://localhost:8080/api/employee/18/accounts/41
+Content-Type: application/json
+
+{
+ "name" : "uz to nezvladam",
+  "type": "uz to nezvladam"
+}
+
+
+###
+POST http://localhost:8080/api/employee/18/accounts/account
+Content-Type: application/json
+
+{
+"name" : "uz to nezvladam part 2",
+"type": "uz to nezvladam part 2"
+}
+
+###
+
+DELETE http://localhost:8080/api/employee/18/accounts/45
+Content-Type: application/json
+

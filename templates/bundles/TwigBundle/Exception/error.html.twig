@@ -1,0 +1,14 @@
+{% extends '/layout.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" type="text/css" href="/styles/error.css" />
+{% endblock %}
+
+{% block content %}
+    <section id="error-message">
+        <h2>{{ title }}</h2>
+        <p>{{ content }}</p>
+        <p>Zkuste se vrátit na <a href="{{ path('homepage') }}">hlavní stránku</a></p>
+    </section>
+{%endblock%}

@@ -1,0 +1,71 @@
+
+.employee {
+    /*flex-wrap: wrap; */
+    text-align: center;
+    flex-direction: column;
+    border-radius: 20px;
+}
+
+.employee ul {
+    justify-content: center;
+}
+
+.employee h3 {
+    font-weight: lighter;
+}
+.employee p {
+    margin: 0.5rem 0 0;
+}
+
+.employee a[href^="mailto:"] {
+    color: var(--main-text-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.employee a[href^="mailto:"]:hover {
+    text-decoration: underline;
+    color: var(--error-link-hover-color);
+}
+
+.employee p:has(a[href^="mailto:"]) {
+    font-size: 1rem;
+    color: darkslategray;
+}
+
+.detail-link{
+    border: 1px solid var(--detail-link-border-color);
+    color: var(--detail-link-border-color);
+    padding: 0.5rem;
+    text-decoration: none;
+    border-radius: 20px;
+    margin-top: 0.5rem;
+    display: inline-block;
+}
+.detail-link:hover {
+    Background-color:  var(--detail-link-border-color);
+    Color: var(--detail-link-border-color-hover);
+}
+
+
+.pagination{
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+}
+.pagination a {
+    text-decoration: none;
+    color: var(--main-text-color);
+    background-color: #f8f9fa;
+    border: 1px solid var(--button-color);
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+.pagination a:hover {
+    background-color: var(--button-hover-color);
+    color: #f8f9fa;
+}

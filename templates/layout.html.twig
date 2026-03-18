@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Evidence zaměstnanců</title>
+    <meta name="description" content="Přehled o všech zaměstnancích.">
+    {% block stylesheets %}
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" type="text/css" href="/styles/general.css">
+    {% endblock %}
+</head>
+<body>
+<header>
+    <h1 id="site-header"> Evidence Zaměstnanců </h1>
+    <nav class="navigation">
+        <ul>
+            <li>
+                <a href="{{ path('homepage') }}">Domů</a>
+            </li>
+            <li>
+                <a href="{{ path('all_employees') }}">Přehled zaměstnanců</a>
+            </li>
+            <li>
+                <a href="#">Přihlásit se</a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main>
+    {%block content%} {% endblock %}
+</main>
+
+<footer>
+    <h2>kontaktujte admina</h2>
+    <address>
+        Email: <a href="mailto:info@company.com">info@company.com</a><br>
+        Tel: <a href="tel:+420111222333">+420 111 222 333</a>
+    </address>
+    <p> &copy; 2024 Moje stránka </p>
+</footer>
+
+</body>
+</html>

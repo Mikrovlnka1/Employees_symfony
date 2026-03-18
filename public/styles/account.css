@@ -1,0 +1,113 @@
+body {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 1fr;
+    min-height: 100vh;
+}
+
+main {
+    grid-row: 2/3;
+    padding: 1.5rem;
+}
+
+main > h2 {
+    color: var(--main-text-color);
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 2rem;
+}
+
+#employee-accounts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.account {
+    background-color: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+}
+
+.account:hover {
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+.account time {
+    color: var(--account-time-color);
+    font-weight: bold;
+}
+
+.account-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    text-align: center;
+}
+
+.account-nav ul li {
+    display: inline-block;
+}
+
+.account-nav a {
+    background-color: var(--button-color);
+    color: white;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.account-nav a:hover {
+    background-color: var(--button-hover-color);
+}
+.empty-page{
+    grid-column: 1 / -1; /*rozprostreme pres vsechny gridy*/
+
+}
+
+.edit-link{
+    border: 1px solid var(--detail-link-border-color);
+    color: var(--detail-link-border-color);
+    padding: 0.5rem;
+    text-decoration: none;
+    border-radius: 0.5rem;
+    margin-top: 0.5rem;
+    display: inline-block;
+
+}
+.remove-link{
+    border: 1px solid red;
+    color: red;
+    padding: 0.5rem;
+    text-decoration: none;
+    border-radius: 0.5rem;
+    margin-top: 0.5rem;
+    display: inline-block;
+
+}
+.edit-link:hover {
+    Background-color:  var(--detail-link-border-color);
+    Color: var(--detail-link-border-color-hover);
+}
+
+@media (max-width: 500px) {
+    #employee-accounts {
+        grid-template-columns: 1fr;
+    }
+    .account {
+        flex-direction: column;
+        text-align: center;
+        padding: 1rem;
+    }
+    .account li {
+        font-size: 0.8rem;
+    }
+    .account dd {
+        padding-left: 0;
+        border-left: none;
+    }
+}

@@ -1,0 +1,44 @@
+{% extends 'layout.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" type="text/css" href="/styles/form.css"/>
+
+{% endblock %}
+
+{% block content %}
+
+
+    <h1 class="form_title">{{ title }}</h1>
+
+    {{ form_start(form, {'attr': {'class': 'employee-form form_section'}}) }}
+    <fieldset>
+        <fieldset class="form-group">
+            {{ form_label(form.name) }}
+            {{ form_widget(form.name, {'attr': {'class': 'form-control'}}) }}
+            {{ form_errors(form.name) }}
+        </fieldset>
+
+        <fieldset class="form-group">
+            {{ form_label(form.type ) }}
+            {{ form_widget(form.type, {'attr': {'class': 'form-control'}}) }}
+            {{ form_errors(form.type) }}
+        </fieldset>
+
+        <fieldset class="form-group">
+            {{ form_label(form.expiryDate) }}
+            {{ form_widget(form.expiryDate, {'attr': {'class': 'form-control'}}) }}
+            {{ form_errors(form.expiryDate) }}
+        </fieldset>
+    </fieldset>
+    {{ form_errors(form) }}
+    {{ form_rest(form) }}
+    <button type="submit" class="btn btn-primary">Uložit</button>
+
+    {{ form_end(form) }}
+
+
+{% endblock %}
+
+
+

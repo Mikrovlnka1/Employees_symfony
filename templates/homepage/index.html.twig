@@ -1,0 +1,36 @@
+{% extends 'layout.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" type="text/css" href="/styles/index.css" />
+{% endblock %}
+
+{% block content %}
+    <section id="app-info">
+        <h2>Najdi zaměstnance jednoduše</h2>
+        <p>Aplikace pro správu a evidenci zaměstnanců, která umožňuje snadné vyhledávání a správu údajů o
+            zaměstnancích.</p>
+    </section>
+    {{ include('parts/search_form.html.twig') }}
+    <section id="employees-section">
+        <header>
+            <h2>{{ title }}</h2>
+        </header>
+        {% if employees is not empty %}
+            {% for employee in employees %}
+            <article class="employee">
+                <img src="{{ employee.image }}" alt="{{ employee.firstName }} {{ employee.lastName }}">
+                <h3><a href="{{ path('show_employee',{id: employee.id}) }}">{{ employee.firstName}} {{ employee.lastName }}</a></h3>
+                <ul>
+                   {% for position in employee.positions %}
+                            <li>{{ position.name }}</li>
+                   {% endfor %}
+                </ul>
+            </article>
+
+        {% endfor %}
+        {% else %}
+                <h2 class="empty-page">{{ blank_message }}</h2>
+        {% endif %}
+    </section>
+{% endblock %}

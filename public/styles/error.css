@@ -1,0 +1,29 @@
+
+body{
+    min-height: 100vh;
+}
+main {
+    min-height: 100vh;
+    text-align: center
+}
+#error-message h2 {
+    font-size: 2rem;
+    color: var(--error-header);
+    margin-bottom: 1rem;
+}
+#error-message p {
+    font-size: 1.2rem;
+    color: var(--app-info-text-color);
+    margin-bottom: 1rem;
+}
+#error-message a {
+    margin-top: 1rem;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+#error-message a:hover {
+    color: var(--error-link-hover-color);
+    border-bottom: 2px solid var(--error-link-hover-color);
+}
